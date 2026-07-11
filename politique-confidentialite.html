@@ -11,7 +11,7 @@
       <p class="topbar"><a href="index.html">← Ma Parole de Vie</a></p>
       <section class="card policy">
         <h1>Politique de confidentialité — Ma Parole de Vie</h1>
-<p><strong>Dernière mise à jour : 3 juin 2026</strong></p>
+<p><strong>Dernière mise à jour : 11 juillet 2026</strong></p>
 <p>La présente politique de confidentialité décrit comment l'application <strong>Ma Parole de Vie</strong></p>
 <p>(ci-après « l'Application ») collecte, utilise et protège les informations personnelles</p>
 <p>des utilisateurs.</p>
@@ -27,7 +27,7 @@
 <ul>
 <li><strong>Adresse e-mail</strong> (connexion email/mot de passe, Google ou Apple)</li>
 <li><strong>Nom d'affichage</strong> (saisi lors de l'inscription ou récupéré depuis Google / Apple)</li>
-<li><strong>Photo de profil</strong> (optionnelle, téléversée par l'utilisateur ou récupérée depuis un fournisseur de connexion)</li>
+<li><strong>Photo de profil</strong> (optionnelle) : choisie dans la galerie de l'appareil (recadrage carré proposé), téléversée sur <strong>Firebase Cloud Storage</strong>, modifiable ou supprimable depuis l'écran Profil ; ou récupérée depuis Google / Apple lors de la connexion</li>
 <li><strong>Identifiant unique</strong> (UID Firebase)</li>
 </ul>
 <p>Connexion possible par <strong>email/mot de passe</strong>, <strong>Google</strong> ou <strong>Apple</strong> (iOS).</p>
@@ -58,9 +58,15 @@
 <h3>2.5 Données techniques</h3>
 <ul>
 <li><strong>Jeton de notification push (FCM)</strong> : pour envoyer des rappels et notifications.</li>
+<li><strong>Jetons Firebase App Check</strong> : attestation de l'appareil (Play Integrity sur Android, App Attest sur iOS) pour protéger l'accès aux services Firebase contre les usages automatisés abusifs.</li>
+<li><strong>Traitements serveur (Cloud Functions)</strong> : validation des gains d'XP, synchronisation de la progression locale vers le cloud, demandes de réinitialisation de mot de passe.</li>
 <li><strong>Identifiants publicitaires (Google AdMob)</strong> : utilisés par Google pour afficher</li>
 </ul>
 <p>  des publicités. Voir la <a href="https://policies.google.com/privacy">politique de confidentialité Google</a>.</p>
+<h3>2.6 Permissions de l'appareil (sur demande)</h3>
+<ul>
+<li><strong>Galerie / photos</strong> : uniquement lorsque vous choisissez, modifiez ou supprimez votre photo de profil. Aucun accès en arrière-plan.</li>
+</ul>
 <p>L'Application <strong>ne collecte pas</strong> :</p>
 <ul>
 <li>Position GPS</li>
@@ -72,7 +78,7 @@
 <p>Les données sont utilisées uniquement pour :</p>
 <ul>
 <li>Permettre la connexion et la personnalisation du profil</li>
-<li>Sauvegarder la progression du joueur (localement et, avec un compte, dans le cloud)</li>
+<li>Enregistrer et valider la progression du joueur (localement et, avec un compte, dans le cloud via <strong>Cloud Functions</strong>)</li>
 <li><strong>Associer une progression invité à un compte</strong> lors de l'inscription ou de la connexion</li>
 <li>Afficher les classements publics (comptes identifiés)</li>
 <li>Enregistrer les versets favoris (comptes identifiés)</li>
@@ -83,11 +89,14 @@
 <ul>
 <li>Les données sont stockées sur les serveurs <strong>Google Firebase</strong> (Authentication,</li>
 </ul>
-<p>  Firestore, Cloud Storage), chiffrées en transit (TLS) et au repos.</p>
+<p>  Firestore, Cloud Storage, Cloud Functions), chiffrées en transit (TLS) et au repos.</p>
 <ul>
+<li>Les photos de profil sont stockées dans Cloud Storage (`avatars/{uid}/`), limitées à <strong>2 Mo</strong> et aux formats JPEG ou PNG.</li>
+<li>Les gains d'XP et le nombre de parties jouées sont <strong>validés côté serveur</strong> ; le client ne peut pas les augmenter directement dans Firestore.</li>
+<li><strong>Firebase App Check</strong> limite l'accès aux API Firebase aux requêtes provenant d'une installation légitime de l'Application.</li>
 <li>Les règles de sécurité Firestore garantissent qu'un utilisateur ne peut accéder</li>
 </ul>
-<p>  qu'à ses propres données (sauf le classement public).</p>
+<p>  qu'à ses propres données (sauf le classement public, réservé aux comptes liés).</p>
 <ul>
 <li>L'Application ne stocke aucun mot de passe en clair.</li>
 </ul>
@@ -95,7 +104,8 @@
 <p>L'éditeur <strong>ne vend ni ne loue</strong> vos données.</p>
 <p>Les services tiers utilisés :</p>
 <ul>
-<li><strong>Google Firebase</strong> (auth, base de données, stockage, notifications)</li>
+<li><strong>Google Firebase</strong> (auth, base de données, stockage, notifications, App Check)</li>
+<li><strong>Google Cloud Functions</strong> (validation XP, synchronisation de progression)</li>
 <li><strong>Google AdMob</strong> (publicités)</li>
 <li><strong>Google Sign-In</strong> (connexion optionnelle)</li>
 <li><strong>Sign in with Apple</strong> (connexion optionnelle sur iOS)</li>
@@ -105,7 +115,7 @@
 <p>Vous disposez des droits suivants :</p>
 <ul>
 <li><strong>Accès</strong> à vos données personnelles</li>
-<li><strong>Rectification</strong> depuis l'écran Profil</li>
+<li><strong>Rectification</strong> depuis l'écran Profil (nom d'affichage, photo : modification ou suppression)</li>
 <li><strong>Suppression</strong> de votre compte sur demande à mpdvie@gmail.com</li>
 <li><strong>Portabilité</strong> sur demande</li>
 <li><strong>Opposition</strong> au traitement à des fins marketing</li>
@@ -127,17 +137,17 @@
 <li>Vos fichiers stockés (photo de profil)</li>
 </ul>
 <p>Les données locales sur l'appareil sont également effacées. Sur un appareil où un compte est requis, vous serez invité à vous reconnecter ou à créer un compte.</p>
+<p>#### Suppression de la photo de profil uniquement</p>
+<p>Sans supprimer votre compte, vous pouvez retirer votre photo depuis <strong>Profil</strong> (icône poubelle sur l'avatar). Cela supprime le fichier sur Cloud Storage et efface l'URL de photo dans votre profil.</p>
+<p>#### Réinitialisation de la progression (compte connecté)</p>
+<p>Avec un compte identifié, vous pouvez remettre à zéro votre XP, vos badges et votre historique depuis <strong>Profil</strong> → section <strong>Compte &amp; session</strong> → <strong>Tout remettre à zéro</strong>.</p>
 <p>#### Méthode 2 — Par email</p>
 <p>Si vous ne pouvez pas accéder à l'application, envoyez une demande à :</p>
 <p><strong>mpdvie@gmail.com</strong></p>
 <p>Indiquez l'adresse email associée à votre compte. Nous traiterons votre demande sous <strong>30 jours maximum</strong>.</p>
 <h3>Mode invité (nouvelle installation)</h3>
-<p>Sans compte identifié, vous pouvez effacer votre progression locale :</p>
-<p>1. Ouvrez <strong>Profil</strong></p>
-<p>2. Section <strong>Préférences</strong> → <strong>Réinitialiser la progression</strong></p>
-<p>3. Confirmez</p>
-<p>Cela remet à zéro XP, badges et historique <strong>sur cet appareil</strong>. Aucune donnée d'identité n'est supprimée, car aucune n'a été collectée.</p>
-<p>Pour effacer toute trace côté serveur d'une session invité anonyme, contactez <strong>mpdvie@gmail.com</strong> en précisant la date approximative d'utilisation.</p>
+<p>En mode invité, aucune donnée d'identité personnelle n'est collectée. La progression est conservée sur l'appareil et, le cas échéant, liée à un identifiant Firebase anonyme.</p>
+<p>La réinitialisation de progression <strong>n'est pas proposée</strong> en mode invité. Pour effacer les données locales, vous pouvez <strong>désinstaller l'Application</strong>. Pour effacer toute trace côté serveur d'une session invité anonyme, contactez <strong>mpdvie@gmail.com</strong> en précisant la date approximative d'utilisation.</p>
 <h3>Données conservées après suppression</h3>
 <p>Aucune donnée personnelle n'est conservée après suppression, sauf obligation légale.</p>
 <p>Les sauvegardes techniques Firebase peuvent persister jusqu'à 30 jours avant effacement définitif.</p>
@@ -166,10 +176,15 @@
 <h2>12. Contenus tiers</h2>
 <p>L'Application intègre des contenus fournis par des tiers :</p>
 <ul>
-<li><strong>Musique de fond</strong> (pendant les jeux) : « Carefree » par Kevin MacLeod</li>
+<li><strong>Musique de fond</strong> (pendant les jeux, une piste par parcours) — compositions de</li>
 </ul>
-<p>  (<a href="https://incompetech.com">incompetech.com</a>), sous licence</p>
-<p>  <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 (CC BY 3.0)</a>.</p>
+<p>  Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), sous licence</p>
+<p>  <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 (CC BY 3.0)</a> :</p>
+<p>  - Parcours Fondations : « Carefree »</p>
+<p>  - Parcours Personnages &amp; références : « Air Prelude »</p>
+<p>  - Parcours Récits &amp; enseignements : « Achaidh Cheide »</p>
+<p>  - Parcours Prophètes : « Alchemist's Tower »</p>
+<p>  - Parcours Synthèse : « Amazing Plan »</p>
 <p>Ces contenus ne collectent aucune donnée personnelle.</p>
 <h2>13. Contact</h2>
 <p>Pour toute question : <strong>mpdvie@gmail.com</strong></p>

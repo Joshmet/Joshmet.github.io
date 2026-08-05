@@ -11,7 +11,7 @@
       <p class="topbar"><a href="index.html">← Ma Parole de Vie</a></p>
       <section class="card policy">
         <h1>Politique de confidentialité — Ma Parole de Vie</h1>
-<p><strong>Dernière mise à jour : 11 juillet 2026</strong></p>
+<p><strong>Dernière mise à jour : 4 août 2026</strong></p>
 <p>La présente politique de confidentialité décrit comment l'application <strong>Ma Parole de Vie</strong></p>
 <p>(ci-après « l'Application ») collecte, utilise et protège les informations personnelles</p>
 <p>des utilisateurs.</p>
@@ -39,14 +39,16 @@
 <li>Votre <strong>XP, badges et historique</strong> sont enregistrés sur l'appareil et, le cas échéant, sur les serveurs Firebase liés à cet identifiant anonyme.</li>
 </ul>
 <p><strong>Important :</strong> si vous aviez déjà utilisé l'Application avant cette politique (mise à jour), le mode invité <strong>n'est plus proposé</strong> : vous devez <strong>créer un compte</strong> ou <strong>vous connecter</strong> pour continuer. Votre progression locale existante peut être <strong>conservée</strong> lors de la création ou de la connexion au compte.</p>
-<p>Le mode invité ne permet pas d'accéder au <strong>classement public</strong> ni d'enregistrer des <strong>versets favoris</strong> : un compte est nécessaire pour ces fonctionnalités.</p>
-<h3>2.3 Données de jeu (Firebase Firestore)</h3>
+<p>Le mode invité ne permet pas le <strong>classement</strong>, les <strong>favoris</strong> ni les <strong>duels</strong> (compte enregistré requis).</p>
+<h3>2.3 Données de jeu solo (Firebase Firestore)</h3>
 <ul>
-<li><strong>Points d'expérience (XP), niveau, parties jouées, score</strong></li>
+<li><strong>Points d'expérience (XP), niveau, parties jouées, score</strong> (progression des parcours)</li>
 <li><strong>Historique des parties</strong> (type de jeu, score, XP gagné, date)</li>
 <li><strong>Classement</strong> (nom d'affichage public, score, XP)</li>
 </ul>
-<h3>2.4 Données stockées localement sur l'appareil</h3>
+<h3>2.4 Duels / compétitions (compte requis)</h3>
+<p>Pseudo, code d'invitation, membership de lobby et résultats de match, séparés de la progression solo. Gratuit, sans achat intégré. La création, la rejoindre et le lancement d'un championnat peuvent afficher des <strong>publicités interstitielles</strong> (AdMob), annoncées dans l'application.</p>
+<h3>2.5 Données stockées localement sur l'appareil</h3>
 <p>Certaines informations sont conservées uniquement sur votre téléphone ou tablette :</p>
 <ul>
 <li><strong>Cache de progression</strong> (XP, badges, jeux joués), associé à votre identifiant de session</li>
@@ -55,15 +57,15 @@
 <li><strong>Politique de compte</strong> (nouvelle installation ou compte requis), sans donnée personnelle identifiable</li>
 </ul>
 <p>Ces données servent au bon fonctionnement hors ligne et à isoler la progression entre plusieurs comptes sur le même appareil.</p>
-<h3>2.5 Données techniques</h3>
+<h3>2.6 Données techniques</h3>
 <ul>
-<li><strong>Jeton de notification push (FCM)</strong> : pour envoyer des rappels et notifications.</li>
+<li><strong>Jeton de notification push (FCM)</strong> : rappels et alertes d'activité.</li>
 <li><strong>Jetons Firebase App Check</strong> : attestation de l'appareil (Play Integrity sur Android, App Attest sur iOS) pour protéger l'accès aux services Firebase contre les usages automatisés abusifs.</li>
-<li><strong>Traitements serveur (Cloud Functions)</strong> : validation des gains d'XP, synchronisation de la progression locale vers le cloud, demandes de réinitialisation de mot de passe.</li>
+<li><strong>Traitements serveur (Cloud Functions)</strong> : validation des gains d'XP, synchronisation de la progression, rejoindre/quitter une compétition, suppression de compte, demandes de réinitialisation de mot de passe.</li>
 <li><strong>Identifiants publicitaires (Google AdMob)</strong> : utilisés par Google pour afficher</li>
 </ul>
 <p>  des publicités. Voir la <a href="https://policies.google.com/privacy">politique de confidentialité Google</a>.</p>
-<h3>2.6 Permissions de l'appareil (sur demande)</h3>
+<h3>2.7 Permissions de l'appareil (sur demande)</h3>
 <ul>
 <li><strong>Galerie / photos</strong> : uniquement lorsque vous choisissez, modifiez ou supprimez votre photo de profil. Aucun accès en arrière-plan.</li>
 </ul>
@@ -78,12 +80,14 @@
 <p>Les données sont utilisées uniquement pour :</p>
 <ul>
 <li>Permettre la connexion et la personnalisation du profil</li>
-<li>Enregistrer et valider la progression du joueur (localement et, avec un compte, dans le cloud via <strong>Cloud Functions</strong>)</li>
+<li>Enregistrer et valider la progression solo du joueur (localement et, avec un compte, dans le cloud via <strong>Cloud Functions</strong>)</li>
 <li><strong>Associer une progression invité à un compte</strong> lors de l'inscription ou de la connexion</li>
 <li>Afficher les classements publics (comptes identifiés)</li>
 <li>Enregistrer les versets favoris (comptes identifiés)</li>
-<li>Envoyer des notifications de rappel</li>
-<li>Afficher des publicités (via AdMob)</li>
+<li>Gérer les duels / compétitions (lobby, membership, lancement)</li>
+<li>Envoyer des notifications de rappel et d'activité (verset du jour, classement)</li>
+<li>Afficher des publicités (via AdMob), y compris dans le parcours compétition</li>
+<li>Ouvrir, si vous le choisissez, une <strong>page de don externe sécurisée (HTTPS)</strong> ; l'Application ne traite pas elle-même les paiements</li>
 </ul>
 <h2>4. Stockage et sécurité</h2>
 <ul>
@@ -96,7 +100,7 @@
 <li><strong>Firebase App Check</strong> limite l'accès aux API Firebase aux requêtes provenant d'une installation légitime de l'Application.</li>
 <li>Les règles de sécurité Firestore garantissent qu'un utilisateur ne peut accéder</li>
 </ul>
-<p>  qu'à ses propres données (sauf le classement public, réservé aux comptes liés).</p>
+<p>  qu'à ses propres données (classement public réservé aux comptes liés).</p>
 <ul>
 <li>L'Application ne stocke aucun mot de passe en clair.</li>
 </ul>
@@ -105,8 +109,9 @@
 <p>Les services tiers utilisés :</p>
 <ul>
 <li><strong>Google Firebase</strong> (auth, base de données, stockage, notifications, App Check)</li>
-<li><strong>Google Cloud Functions</strong> (validation XP, synchronisation de progression)</li>
+<li><strong>Google Cloud Functions</strong> (validation XP, sync, compétitions, suppression de compte)</li>
 <li><strong>Google AdMob</strong> (publicités)</li>
+<li><strong>Prestataire de don en ligne</strong> (uniquement si vous ouvrez le lien de don depuis Profil → Nous soutenir)</li>
 <li><strong>Google Sign-In</strong> (connexion optionnelle)</li>
 <li><strong>Sign in with Apple</strong> (connexion optionnelle sur iOS)</li>
 </ul>
@@ -129,11 +134,12 @@
 <p>2. Allez dans l'onglet <strong>Profil</strong></p>
 <p>3. Section <strong>Compte &amp; session</strong> → <strong>Supprimer mon compte</strong></p>
 <p>4. Confirmez la suppression</p>
-<p>Cette action supprime :</p>
+<p>Cette action (via Cloud Function sécurisée) supprime :</p>
 <ul>
 <li>Votre compte Firebase (email, nom, photo de profil)</li>
 <li>Votre progression cloud (XP, niveau, badges, historique de parties)</li>
 <li>Votre entrée dans le classement</li>
+<li>Vos memberships / index de compétitions (et annulation des lobbies ouverts dont vous êtes créateur)</li>
 <li>Vos fichiers stockés (photo de profil)</li>
 </ul>
 <p>Les données locales sur l'appareil sont également effacées. Sur un appareil où un compte est requis, vous serez invité à vous reconnecter ou à créer un compte.</p>
@@ -160,6 +166,11 @@
 <h2>9. Publicités</h2>
 <p>L'Application utilise <strong>Google AdMob</strong>. AdMob peut utiliser des cookies ou</p>
 <p>identifiants publicitaires pour afficher des publicités personnalisées.</p>
+<p>Des publicités peuvent notamment s'afficher :</p>
+<ul>
+<li>Après certaines parties / récaps de jeu</li>
+<li>Dans le parcours <strong>Compétition</strong> : à l'ouverture de Créer ou Rejoindre, à la validation de la création ou de la rejoindre, et au lancement du championnat (préavis affiché dans l'application)</li>
+</ul>
 <p>Vous pouvez désactiver la personnalisation des publicités :</p>
 <ul>
 <li>Android : Paramètres → Google → Annonces → Désactiver les annonces personnalisées</li>

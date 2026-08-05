@@ -11,7 +11,7 @@
       <p class="topbar"><a href="index.html">← Ma Parole de Vie</a></p>
       <section class="card policy">
         <h1>Privacy Policy — Ma Parole de Vie</h1>
-<p><strong>Last updated: July 11, 2026</strong></p>
+<p><strong>Last updated: August 4, 2026</strong></p>
 <p>This privacy policy describes how the <strong>Ma Parole de Vie</strong> application</p>
 <p>(hereinafter &quot;the Application&quot;) collects, uses and protects user personal</p>
 <p>information.</p>
@@ -39,14 +39,16 @@
 <li>Your <strong>XP, badges, and game history</strong> are stored on the device and, where applicable, on Firebase servers tied to that anonymous identifier.</li>
 </ul>
 <p><strong>Important:</strong> if you had already used the Application before this policy (app update), guest mode is <strong>no longer offered</strong>: you must <strong>create an account</strong> or <strong>sign in</strong> to continue. Existing local progress can be <strong>kept</strong> when you create or sign in to an account.</p>
-<p>Guest mode does not provide access to the <strong>public leaderboard</strong> or <strong>favorite verses</strong>; an account is required for those features.</p>
-<h3>2.3 Game data (Firebase Firestore)</h3>
+<p>Guest mode does not include the <strong>leaderboard</strong>, <strong>favorites</strong>, or <strong>duels</strong> (registered account required).</p>
+<h3>2.3 Solo game data (Firebase Firestore)</h3>
 <ul>
-<li><strong>Experience points (XP), level, games played, score</strong></li>
+<li><strong>Experience points (XP), level, games played, score</strong> (journey progression)</li>
 <li><strong>Game history</strong> (game type, score, XP earned, date)</li>
 <li><strong>Leaderboard</strong> (public display name, score, XP)</li>
 </ul>
-<h3>2.4 Data stored locally on the device</h3>
+<h3>2.4 Duels / competitions (registered account required)</h3>
+<p>Display name, invite codes, lobby membership and match results, separate from solo progress. Free, no in-app purchase. Creating, joining and starting a championship may show <strong>interstitial ads</strong> (AdMob), with an in-app notice beforehand.</p>
+<h3>2.5 Data stored locally on the device</h3>
 <p>Some information is kept only on your phone or tablet:</p>
 <ul>
 <li><strong>Progress cache</strong> (XP, badges, games played), linked to your session identifier</li>
@@ -55,15 +57,15 @@
 <li><strong>Account policy flag</strong> (new install vs account required), with no personally identifiable information</li>
 </ul>
 <p>This data supports offline use and keeps progress separate between accounts on the same device.</p>
-<h3>2.5 Technical data</h3>
+<h3>2.6 Technical data</h3>
 <ul>
-<li><strong>Push notification token (FCM)</strong>: to send reminders and notifications.</li>
+<li><strong>Push notification token (FCM)</strong>: reminders and activity alerts.</li>
 <li><strong>Firebase App Check tokens</strong>: device attestation (Play Integrity on Android, App Attest on iOS) to protect Firebase services from abusive automated access.</li>
-<li><strong>Server-side processing (Cloud Functions)</strong>: XP gain validation, local-to-cloud progress sync, secure password reset requests.</li>
+<li><strong>Server-side processing (Cloud Functions)</strong>: XP gain validation, progress sync, competition join/leave, account deletion, secure password reset requests.</li>
 <li><strong>Advertising identifiers (Google AdMob)</strong>: used by Google to display ads.</li>
 </ul>
 <p>  See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
-<h3>2.6 Device permissions (on request)</h3>
+<h3>2.7 Device permissions (on request)</h3>
 <ul>
 <li><strong>Photo library</strong>: only when you choose, change, or remove your profile photo. No background access.</li>
 </ul>
@@ -78,12 +80,14 @@
 <p>Data is used only to:</p>
 <ul>
 <li>Enable sign-in and profile customization</li>
-<li>Save and validate player progress (locally and, with an account, in the cloud via <strong>Cloud Functions</strong>)</li>
+<li>Save and validate solo player progress (locally and, with an account, in the cloud via <strong>Cloud Functions</strong>)</li>
 <li><strong>Link guest progress to an account</strong> when signing up or signing in</li>
 <li>Display public leaderboards (identified accounts)</li>
 <li>Save favorite verses (identified accounts)</li>
-<li>Send reminder notifications</li>
-<li>Display ads (via AdMob)</li>
+<li>Run duels / competitions (lobby, membership, start)</li>
+<li>Send reminder and activity notifications (verse of the day, ranking)</li>
+<li>Display ads (via AdMob), including in the competition flow</li>
+<li>Optionally open an external <strong>secure HTTPS donation page</strong>; the Application itself does not process payments</li>
 </ul>
 <h2>4. Storage and security</h2>
 <ul>
@@ -94,10 +98,7 @@
 <li>Profile photos are stored in Cloud Storage (`avatars/{uid}/`), limited to <strong>2 MB</strong> and JPEG or PNG formats.</li>
 <li>XP gains and games played are <strong>validated server-side</strong>; the client cannot increase these values directly in Firestore.</li>
 <li><strong>Firebase App Check</strong> limits Firebase API access to requests from a legitimate installation of the Application.</li>
-<li>Firestore security rules ensure a user can only access their own data</li>
-</ul>
-<p>  (except the public leaderboard, reserved for linked accounts).</p>
-<ul>
+<li>Firestore security rules ensure a user can only access their own data (public leaderboard reserved for linked accounts).</li>
 <li>The Application does not store any clear-text passwords.</li>
 </ul>
 <h2>5. Third-party sharing</h2>
@@ -105,8 +106,9 @@
 <p>Third-party services used:</p>
 <ul>
 <li><strong>Google Firebase</strong> (auth, database, storage, notifications, App Check)</li>
-<li><strong>Google Cloud Functions</strong> (XP validation, progress sync)</li>
+<li><strong>Google Cloud Functions</strong> (XP validation, sync, competitions, account deletion)</li>
 <li><strong>Google AdMob</strong> (advertising)</li>
+<li><strong>Online donation provider</strong> (only if you open the donation link from Profile → Support us)</li>
 <li><strong>Google Sign-In</strong> (optional sign-in)</li>
 <li><strong>Sign in with Apple</strong> (optional sign-in on iOS)</li>
 </ul>
@@ -129,11 +131,12 @@
 <p>2. Go to the <strong>Profile</strong> tab</p>
 <p>3. <strong>Account &amp; session</strong> section → <strong>Delete my account</strong></p>
 <p>4. Confirm deletion</p>
-<p>This action deletes:</p>
+<p>This action (via a secured Cloud Function) deletes:</p>
 <ul>
 <li>Your Firebase account (email, name, profile photo)</li>
 <li>Your cloud progress (XP, level, badges, game history)</li>
 <li>Your leaderboard entry</li>
+<li>Your competition memberships / indexes (and cancellation of open lobbies you created)</li>
 <li>Your stored files (profile photo)</li>
 </ul>
 <p>Local data on the device is also cleared. On devices where an account is required, you will be prompted to sign in or create an account again.</p>
@@ -160,6 +163,11 @@
 <h2>9. Advertising</h2>
 <p>The Application uses <strong>Google AdMob</strong>. AdMob may use cookies or advertising</p>
 <p>identifiers to display personalized ads.</p>
+<p>Ads may notably appear:</p>
+<ul>
+<li>After some game rounds / recaps</li>
+<li>In the <strong>Competition</strong> flow: when opening Create or Join, when confirming create/join, and when starting the championship (with an in-app notice)</li>
+</ul>
 <p>You can disable ad personalization:</p>
 <ul>
 <li>Android: Settings → Google → Ads → Opt out of ad personalization</li>

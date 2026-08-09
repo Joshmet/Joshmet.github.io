@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Politique de confidentialité — PlanBudget</title>
+    <meta
+      name="description"
+      content="Politique de confidentialité de l'application PlanBudget."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="policy">
+      <p class="topbar"><a href="./index.html">← PlanBudget</a></p>
+      <section class="card">
+        <h1>Politique de confidentialité — PlanBudget</h1>
+        <p><em>Dernière mise à jour : 9 août 2026</em></p>
+        <p>
+          La présente politique de confidentialité décrit comment l’application
+          <strong>PlanBudget</strong> (ci-après « l’Application ») collecte, utilise et protège
+          les informations personnelles des utilisateurs.
+        </p>
+
+        <h2>1. Éditeur</h2>
+        <ul>
+          <li>Éditeur : Josué METO</li>
+          <li>Pays : Togo</li>
+          <li>Contact : <a href="mailto:mpdvie@gmail.com">mpdvie@gmail.com</a></li>
+          <li>Package Android : <code>com.planbudget.app</code></li>
+        </ul>
+
+        <h2>2. Données collectées</h2>
+        <p>L’Application collecte uniquement les données nécessaires à son fonctionnement :</p>
+
+        <h3>2.1 Compte (Firebase Authentication)</h3>
+        <ul>
+          <li>Adresse e-mail</li>
+          <li>Mot de passe (géré par Firebase ; jamais stocké en clair par l’éditeur)</li>
+          <li>Identifiant unique (UID Firebase)</li>
+          <li>
+            Profil : prénom, nom, pays, contacts téléphoniques, poste (si renseignés),
+            préférences de langue, devise et thème
+          </li>
+        </ul>
+
+        <h3>2.2 Données financières (Firebase Firestore)</h3>
+        <ul>
+          <li>
+            Opérations (entrées / sorties) : intitulé, personne/organisme, description, montants,
+            quantités, unités, date, objectif éventuel
+          </li>
+          <li>Budgets alloués : titre, description, montant, membres, statut</li>
+          <li>
+            Espaces : espace personnel et, le cas échéant, espaces entreprise (nom, secteur,
+            code d’invitation, membres et rôles)
+          </li>
+        </ul>
+
+        <h3>2.3 Données stockées localement sur l’appareil</h3>
+        <ul>
+          <li>Session d’authentification (persistance Firebase / AsyncStorage)</li>
+          <li>Espace actif sélectionné</li>
+          <li>Préférences locales (ex. migration de devise)</li>
+        </ul>
+
+        <h3>2.4 Données non collectées</h3>
+        <p>L’Application ne collecte pas :</p>
+        <ul>
+          <li>Position GPS</li>
+          <li>Contacts de l’appareil, SMS, appels</li>
+          <li>Photos / galerie</li>
+          <li>Identifiants publicitaires (aucune publicité AdMob intégrée)</li>
+        </ul>
+
+        <h2>3. Utilisation des données</h2>
+        <p>Les données sont utilisées uniquement pour :</p>
+        <ul>
+          <li>Créer et sécuriser votre compte</li>
+          <li>Afficher et synchroniser vos opérations et budgets</li>
+          <li>Gérer les espaces personnel et entreprise (invitations, rôles)</li>
+          <li>Appliquer vos préférences (langue, devise, thème)</li>
+          <li>Assurer le support utilisateur sur demande</li>
+        </ul>
+
+        <h2>4. Stockage et sécurité</h2>
+        <ul>
+          <li>
+            Les données sont stockées sur les serveurs <strong>Google Firebase</strong>
+            (Authentication, Firestore), chiffrées en transit (TLS) et au repos selon les
+            standards Google.
+          </li>
+          <li>
+            Des règles de sécurité Firestore limitent l’accès aux données de votre compte et des
+            espaces auxquels vous appartenez.
+          </li>
+          <li>L’éditeur ne stocke aucun mot de passe en clair.</li>
+        </ul>
+
+        <h2>5. Partage avec des tiers</h2>
+        <p>L’éditeur ne vend ni ne loue vos données.</p>
+        <p>Service tiers utilisé :</p>
+        <ul>
+          <li>Google Firebase (authentification et base de données)</li>
+        </ul>
+        <p>Chaque service applique sa propre politique de confidentialité.</p>
+
+        <h2>6. Vos droits</h2>
+        <p>Vous disposez notamment des droits suivants :</p>
+        <ul>
+          <li>Accès à vos données</li>
+          <li>Rectification depuis l’écran Profil de l’Application</li>
+          <li>Suppression de compte et des données associées (voir section 7)</li>
+          <li>Portabilité et opposition, dans la mesure applicable</li>
+        </ul>
+        <p>
+          Pour exercer ces droits : <a href="mailto:mpdvie@gmail.com">mpdvie@gmail.com</a>
+        </p>
+
+        <h2>7. Suppression de compte et des données</h2>
+        <p>Vous pouvez demander la suppression de votre compte :</p>
+        <ul>
+          <li>
+            Par e-mail à <a href="mailto:mpdvie@gmail.com">mpdvie@gmail.com</a> en indiquant
+            l’adresse associée au compte
+          </li>
+          <li>Ou via la page <a href="suppression-compte.html">Suppression de compte</a></li>
+        </ul>
+        <p>
+          La demande est traitée sous <strong>30 jours</strong> maximum. Sont concernés le compte
+          Firebase, le profil, les données des espaces personnels liés, et les membres / données
+          d’entreprise dont vous êtes le seul propriétaire, dans la mesure techniquement possible.
+        </p>
+        <p>
+          Les sauvegardes techniques Firebase peuvent persister jusqu’à 30 jours avant effacement
+          définitif.
+        </p>
+
+        <h2>8. Conservation des données</h2>
+        <ul>
+          <li>Données de compte et financières : tant que le compte est actif</li>
+          <li>Suppression sur demande : sous 30 jours</li>
+        </ul>
+
+        <h2>9. Enfants</h2>
+        <p>
+          L’Application n’est pas destinée aux enfants de moins de 13 ans. Aucune donnée n’est
+          collectée sciemment auprès de mineurs à des fins commerciales.
+        </p>
+
+        <h2>10. Modifications</h2>
+        <p>
+          L’éditeur peut modifier cette politique. La date de mise à jour figure en tête du
+          document. Les changements substantiels pourront être signalés dans l’Application ou par
+          e-mail.
+        </p>
+
+        <h2>11. Contact</h2>
+        <p>
+          Pour toute question : <a href="mailto:mpdvie@gmail.com">mpdvie@gmail.com</a>
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
